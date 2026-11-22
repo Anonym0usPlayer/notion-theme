@@ -3,7 +3,8 @@
   "author": "Roy",
   "url": "https://github.com/royc01/notion-theme",
   "version": "6.4.3",
-  "frontends": [ 
+  "minAppVersion": "3.0.0",
+  "frontends": [
     "all"
   ],
   "icon": "icon.webp",
@@ -30,6 +31,12 @@
   },
   "modes": [
     "light",
-	"dark"
+    "dark"
+  ],
+  "keywords": [
+    "notion",
+    "theme",
+    "主题",
+    "写味"
   ]
 }

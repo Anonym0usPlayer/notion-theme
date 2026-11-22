@@ -26,7 +26,7 @@ try {
   run('scripts/build-css.mjs');
 
   console.log(`\n✅ Savor 主题构建完成！`);
-  console.log(`   输出目录: C:\\Users\\Administrator\\SiYuan\\conf\\appearance\\themes\\Savor`);
+  console.log(`   输出目录: ${resolve(rootDir, process.env.SAVOR_DIST_DIR ? process.env.SAVOR_DIST_DIR : 'dist')}`);
 } catch (err) {
   console.error('\n❌ 构建失败:', err.message);
   process.exit(1);
