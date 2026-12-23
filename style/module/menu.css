@@ -81,6 +81,8 @@
     }
     &:checked:after {
         background: var(--b3-theme-background)!important;
+        /* 新版思源用 transform 移动滑块、:checked 不再改 left；这里显式定位到右侧 */
+        left: 17px;
         transform: translate(-2px,3px);
     }
 }
