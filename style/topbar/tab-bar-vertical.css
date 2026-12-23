@@ -1,6 +1,16 @@
 :root[savor-tabbar="vertical"]  {
     --custom-tab-width: 150px;
 
+    /* 横向页签的滚动渐隐遮罩不适用于垂直页签；否则从横向切换到垂直后，
+       残留的横向滚动位置会把左侧文字/图标裁掉。 */
+    .layout__center .fn__flex-column>.fn__flex>.layout-tab-bar:not(.layout-tab-bar--readonly) {
+        -webkit-mask-image: none;
+        mask-image: none;
+        animation: none;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
     body:not(.body--mobile,.body--window)>#toolbar{
 	margin-bottom: 0px;
 }
@@ -26,6 +36,7 @@ body:not(.body--mobile,.body--window) [data-type='wnd'][data-id]:not(.tab-horizo
     .item:not(.item--readonly) {
         margin:2px -5px 5px 0!important;
         max-width:unset;
+        min-width:0;
         width: 100%;
         padding: 2.5px 0 ;
         & .item__close{
