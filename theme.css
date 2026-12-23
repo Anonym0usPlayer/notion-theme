@@ -973,8 +973,10 @@ body{
 body:not(.body--mobile,.body--window,.body--toolbar-hide) #layouts{
     .layout__center>.fn__flex,.layout__center>.fn__flex-column>.fn__flex{
         border-radius: var(--Sv-center-radius);
+        /* 顶部外描边会被 #layouts 的 overflow 裁掉，且子内容会盖住 inset 阴影；
+           顶部留 1px 外边距，让外描边完整显示 */
         box-shadow: var(--Sv-main-shadow);
-        margin: 0 2px 8px;
+        margin: 1px 2px 8px;
         overflow: hidden;
     }
 
@@ -984,7 +986,7 @@ body:not(.body--mobile,.body--window,.body--toolbar-hide) #layouts{
     .layout__center .layout-tab-container {
             border-radius: var(--Sv-center-radius);
             box-shadow: var(--Sv-main-shadow);
-            margin: 0 2px 8px;
+            margin: 1px 2px 8px;
     }
 }
 #savorPlugins{
