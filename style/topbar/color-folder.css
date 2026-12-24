@@ -78,15 +78,22 @@ html[savor-color-folder="true"] .file-tree__items [data-qyl-i] {
 }
 
 html[savor-color-folder="true"] .file-tree__items [data-qyl-i][data-qyl-first] {
-    border-top: var(--qyl-line) solid var(--qyl-ink) !important;
+    /* 首尾线用 inset box-shadow 画，不占布局高度，所有行保持同高；
+       也避免透明 border 把左侧竖脊切成一段一段。 */
+    box-shadow: inset 0 var(--qyl-line) 0 0 var(--qyl-ink) !important;
     border-top-left-radius: var(--qyl-radius) !important;
     border-top-right-radius: var(--qyl-radius) !important;
 }
 
 html[savor-color-folder="true"] .file-tree__items [data-qyl-i][data-qyl-last] {
-    border-bottom: var(--qyl-line) solid var(--qyl-ink) !important;
+    box-shadow: inset 0 calc(-1 * var(--qyl-line)) 0 0 var(--qyl-ink) !important;
     border-bottom-left-radius: var(--qyl-radius) !important;
     border-bottom-right-radius: var(--qyl-radius) !important;
+}
+
+html[savor-color-folder="true"] .file-tree__items [data-qyl-i][data-qyl-first][data-qyl-last] {
+    box-shadow: inset 0 var(--qyl-line) 0 0 var(--qyl-ink),
+        inset 0 calc(-1 * var(--qyl-line)) 0 0 var(--qyl-ink) !important;
 }
 
 /* 非首尾行保持直角，避免被主题统一的列表圆角打断 */
