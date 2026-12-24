@@ -84,7 +84,8 @@
         margin: 0 8px 8px 0;
     }
     .b3-chips__doctag{
-        padding: 4px;
+        /* 与右侧「添加图标 / 添加题头图」同一行顶部对齐；思源原生的 doctag 也是 0 padding。 */
+        padding: 0;
 	& .b3-button{
 		box-shadow: none;
 		background-color: var(--Sv-background-icon-hover);

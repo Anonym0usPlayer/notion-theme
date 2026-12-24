@@ -86,7 +86,7 @@
     }
 
     :is(.sy__file, .b3-list--mobile) .b3-list--background[role="tree"]>.file-tree__row>.b3-list-item__toggle>.b3-list-item__arrow {
-        color: var(--savor-tree-arrow);
+        color: var(--savor-tree-arrow, var(--b3-theme-primary));
     }
 
 

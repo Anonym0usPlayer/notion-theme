@@ -440,6 +440,7 @@ export const destroyTheme = () => {
         'cleanupTypewriterMode',
         'cleanupSmoothCaret',
         'cleanupSidebarMemo',
+        'cleanupColorFolder',
         'cleanupMiddleClickCollapse',
         'disableListPreview'
     ];

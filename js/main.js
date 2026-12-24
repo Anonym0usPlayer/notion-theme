@@ -16,6 +16,7 @@ import { initTypewriterModeModule } from './modules/typewriterMode.js';
 import { initSmoothCaretModule } from './modules/smoothCaret.js';
 import { initSidebarMemoModule } from './modules/sidebarMemo.js';
 import { initListPreview } from './modules/listPreview.js';
+import { initColorFolderModule } from './modules/colorFolder.js';
 import { initMobileAndPlatformFeatures } from './modules/mobileMenu.js';
 
 let savorInitPromise = null;
@@ -41,6 +42,7 @@ const initAll = async () => {
             await initConfig();
             await initI18n();
             await initButtons();
+            initColorFolderModule();
             initTheme();
             initStatusBarHiding();
             initObservers();
@@ -77,6 +79,7 @@ export const Savor = {
     initSmoothCaretModule,
     initSidebarMemoModule,
     initListPreview,
+    initColorFolderModule,
     initMobileAndPlatformFeatures,
     initAll
 };
@@ -97,6 +100,7 @@ export {
     initSmoothCaretModule,
     initSidebarMemoModule,
     initListPreview,
+    initColorFolderModule,
     initMobileAndPlatformFeatures
 };
 
