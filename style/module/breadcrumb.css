@@ -5,13 +5,15 @@
 		&:hover{
 			background-color: var(--Sv-breadcrumb-hover);
 		}
-		&:first-child{
+		/* 思源开启「隐藏面包屑图标」后，首项不再渲染 svg；只有图标存在时才用 📄 替换，
+		   否则会多出一个主题自带的图标。 */
+		&:first-child:has(> svg){
 			&::before{
 				content:"📄";
 				margin-right:-14px;
 				font-size: 12px;
 			}
-			&>svg.popover__block{
+			&>svg{
 				color:transparent;		
 				background-color: transparent;
 			}
