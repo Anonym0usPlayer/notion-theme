@@ -74,7 +74,7 @@ const clear = (el) => {
     el.removeAttribute('data-qyl-last');
 };
 
-const paintRow = (row, indexCache) => {
+const paintRow = (row, indexCache, firstRows, lastRows) => {
     if (row.closest('.file-tree__pins')) {
         clear(row);
         return;
@@ -91,21 +91,14 @@ const paintRow = (row, indexCache) => {
         indexCache.set(info.group, idx);
     }
 
-    const prev = row.previousElementSibling;
-    const next = row.nextElementSibling;
-    const prevGroup = groupOfSibling(prev);
-    const nextGroup = groupOfSibling(next);
-    const first = !prev || (prevGroup !== undefined && prevGroup !== info.group);
-    const last = !next || (nextGroup !== undefined && nextGroup !== info.group);
-
     const i = String(idx % PALETTE_SIZE);
     row.setAttribute('data-qyl-i', i);
     row.style.setProperty('--qyl-i', i);
 
-    if (first) row.setAttribute('data-qyl-first', '');
+    if (firstRows.has(row)) row.setAttribute('data-qyl-first', '');
     else row.removeAttribute('data-qyl-first');
 
-    if (last) row.setAttribute('data-qyl-last', '');
+    if (lastRows.has(row)) row.setAttribute('data-qyl-last', '');
     else row.removeAttribute('data-qyl-last');
 };
 
@@ -134,7 +127,26 @@ const paint = () => {
     if (!root || !root.isConnected) return;
     domOrder = collectDomOrder(root);
     const cache = new Map();
-    root.querySelectorAll('.file-tree__row').forEach(row => paintRow(row, cache));
+
+    /* 展开/收起文档树时，思源会先把新行放进一个临时的 role=presentation
+       容器里再搬回平铺列表。按全表分组顺序判断首行/末行，避免临时容器里
+       的第一行被误判成"组首"而提前画出卡片上边框和圆角。 */
+    const groupRows = [];
+    root.querySelectorAll('.file-tree__row').forEach(row => {
+        if (row.closest('.file-tree__pins')) return;
+        const info = groupOf(row);
+        if (info) groupRows.push({ row, group: info.group });
+    });
+    const firstRows = new Set();
+    const lastRows = new Set();
+    groupRows.forEach((item, index) => {
+        const prevGroup = index > 0 ? groupRows[index - 1].group : null;
+        const nextGroup = index < groupRows.length - 1 ? groupRows[index + 1].group : null;
+        if (prevGroup !== item.group) firstRows.add(item.row);
+        if (nextGroup !== item.group) lastRows.add(item.row);
+    });
+
+    root.querySelectorAll('.file-tree__row').forEach(row => paintRow(row, cache, firstRows, lastRows));
     root.querySelectorAll('[data-tree-spacer]').forEach(paintSpacer);
 };
 
