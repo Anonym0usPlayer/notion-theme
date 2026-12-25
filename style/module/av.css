@@ -143,6 +143,8 @@
     border: none;
     .layout-tab-bar{
         border: none;
+        /* 给选中态阴影边框留出上下空间，避免被横向滚动容器裁掉 */
+        padding-block: 2px;
     }
     .item{
         min-height: 32px;

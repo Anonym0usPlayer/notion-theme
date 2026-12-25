@@ -22,6 +22,8 @@ html[savor-color-folder="true"] {
     --qyl-tint-l: 0.75;         /* 底色亮度 */
     --qyl-tint-c: 0.125;        /* 底色彩度 */
     --qyl-tint-a: 0.3;          /* 底色透明度 */
+    --qyl-focus-l: 0.42;        /* 聚焦行文字亮度 */
+    --qyl-focus-c: 0.13;        /* 聚焦行文字彩度 */
 }
 
 /* 色板：只取基色的色相，亮度和彩度使用固定值，避免受主题主色浓淡影响。 */
@@ -39,6 +41,11 @@ html[savor-color-folder="true"][data-theme-mode="dark"] [data-qyl-i] {
     --qyl-tint-l: 0.45;
     --qyl-tint-c: 0.068;
     --qyl-tint-a: 0.6;
+}
+
+html[savor-color-folder="true"][data-theme-mode="dark"] {
+    --qyl-focus-l: 0.84;
+    --qyl-focus-c: 0.11;
 }
 
 /* ---------- 一、竖脊 ---------- */
@@ -113,8 +120,25 @@ html[savor-color-folder="true"] .file-tree__items .file-tree__row[data-qyl-i]:ho
 }
 
 html[savor-color-folder="true"] .file-tree__items .file-tree__row[data-qyl-i].b3-list-item--focus {
-    outline: 1px solid var(--b3-theme-primary, #3575f0);
-    outline-offset: calc(-1 * var(--qyl-rail) - 1px);
+    /* 聚焦行不再画外框：在本组色系里叠一层圆角药丸底色 + 细描边，
+       文字 / 箭头同步换成同色相的深色（暗色模式为浅色）。 */
+    outline: none !important;
+    isolation: isolate;
+}
+
+html[savor-color-folder="true"] .file-tree__items .file-tree__row[data-qyl-i].b3-list-item--focus::after {
+    content: "";
+    position: absolute;
+    inset: 2px 3px 2px 3px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--qyl-tint) 80%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--qyl-ink) 70%, transparent);
+    z-index: -1;
+    pointer-events: none;
+}
+
+html[savor-color-folder="true"] .file-tree__items .file-tree__row[data-qyl-i].b3-list-item--focus :is(.b3-list-item__text, .b3-list-item__toggle, .b3-list-item__arrow) {
+    color: oklch(from var(--qyl-ink) var(--qyl-focus-l) var(--qyl-focus-c) h) !important;
 }
 
 /* ---------- 四、排除项：置顶区不参与 ---------- */
