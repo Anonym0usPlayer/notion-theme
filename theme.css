@@ -1090,6 +1090,13 @@ body:not(.body--mobile,.body--window,.body--toolbar-hide) #layouts{
     background-color: unset;
 }
 
+/* 页签项块：选中页签的描边阴影略大于按钮，而 .tabs-list 是横向滚动容器，
+   紧贴左边缘时左侧描边会被裁掉。用内边距留出余量、负外边距抵消，不改变布局。 */
+.protyle-wysiwyg .tabs-list, .b3-typography .tabs-list {
+    padding: 2px;
+    margin: -2px;
+}
+
 .protyle-wysiwyg .tabs-tab[aria-selected=true], .protyle-wysiwyg .tabs-control[aria-selected=true], .b3-typography .tabs-tab[aria-selected=true], .b3-typography .tabs-control[aria-selected=true] {
     box-shadow: var(--Sv-main-shadow) !important;
     background-color: var(--Sv-breadcrumb-hover) !important;

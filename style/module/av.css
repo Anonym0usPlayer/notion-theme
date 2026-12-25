@@ -141,6 +141,9 @@
     box-shadow: none!important;
     order: 2;
     border: none;
+    /* 视图页签是紧凑胶囊，不沿用卡片的 --Sv-main-shadow（大范围弥散阴影会在
+       横向滚动容器左右两侧溢出来），改用贴边描边 + 轻投影 */
+    --Sv-av-pill-shadow: 0 0 0 1px var(--b3-border-color), 0 1px 2px rgba(0, 0, 0, 0.08);
     .layout-tab-bar{
         border: none;
         /* 给选中态阴影边框留出上下空间，避免被横向滚动容器裁掉 */
@@ -152,12 +155,12 @@
         padding: 0 4px;
         margin: 0 4px 0px 0;
     &:hover{
-		box-shadow: var(--Sv-main-shadow)!important;
+		box-shadow: var(--Sv-av-pill-shadow)!important;
         background-color: var(--Sv-breadcrumb-hover)!important;
         }
     }
     .item--focus{
-        box-shadow: var(--Sv-main-shadow)!important;
+        box-shadow: var(--Sv-av-pill-shadow)!important;
         background-color: var(--Sv-breadcrumb-hover)!important;
         &::after{
             display: none;
